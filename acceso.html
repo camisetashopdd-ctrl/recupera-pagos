@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso de clientes · Recupia</title>
+<meta name="description" content="Acceso de clientes de Recupia: entra en tu panel con un enlace de un solo uso enviado por email, sin contraseñas. También puedes actualizar el pago de un cobro fallido.">
+<meta property="og:title" content="Acceso de clientes · Recupia">
+<meta property="og:description" content="Entra en tu panel con un enlace de un solo uso, sin contraseñas. Y si eres cliente de un comercio que usa Recupia, actualiza tu pago desde el aviso.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0066CC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230066CC'%2F%3E%3Ctext%20x%3D'32'%20y%3D'44'%20font-family%3D'system-ui'%20font-weight%3D'900'%20font-size%3D'34'%20text-anchor%3D'middle'%20fill%3D'%23F5F9FF'%3ER%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="envoltura">
+<a class="marca" href="index.html">Recupia</a>
+<nav class="menu" aria-label="Principal"><a href="index.html#como">Cómo funcionará</a><a href="index.html#prueba">Prueba gratis</a><a href="index.html#lista">Lista de espera</a><a href="index.html#planes">Planes</a><a href="registro.html">Crear cuenta</a><a href="acceso.html" aria-current="page">Acceso</a><a href="index.html#preguntas">Preguntas</a></nav>
+</div></header>
+<main id="contenido">
+<div class="envoltura texto">
+<span class="etiqueta">Acceso de clientes</span>
+<h1>Entra en tu panel</h1>
+<p class="entradilla">Recupia está en construcción, pero el acceso de clientes ya tiene su sitio. Cuando el servicio abra, entrarás con un enlace de un solo uso que llega a tu correo: sin contraseña y sin inicio de sesión con clave.</p>
+<div class="rejilla r2">
+<div class="tarjeta">
+<h2>Ya tengo cuenta en Recupia</h2>
+<p>En tu panel verás los cobros fallidos de tu cuenta, lo que ha recuperado el motor y el siguiente paso de cada aviso.</p>
+<p>El enlace caduca en 15 minutos y solo sirve una vez. Si caduca, pides otro. No hay contraseña que recordar.</p>
+<a class="boton" href="#pedir">Pedir mi enlace de acceso</a>
+</div>
+<div class="tarjeta">
+<h2>Soy cliente de un comercio que usa Recupia</h2>
+<p>Si un cobro tuyo ha fallado, el aviso que te envía el comercio lleva un enlace seguro para actualizar tu método de pago. No necesitas cuenta en Recupia ni iniciar sesión.</p>
+<p>Solo te pediremos los 4 últimos dígitos de la tarjeta nueva. Nunca el número completo ni el CVV.</p>
+</div>
+</div>
+<p class="nota">¿Todavía no tienes cuenta? <a href="registro.html">Crea tu cuenta</a>.</p>
+<section class="lista tarjeta" id="pedir" aria-labelledby="t-pedir">
+<div><h2 id="t-pedir">Pide tu enlace de acceso</h2>
+<p>Mientras Recupia está en construcción, el botón abre tu correo con la solicitud escrita. Cuando el servicio abra, usaremos ese mismo correo para enviarte el enlace de acceso.</p></div>
+<form id="form-acceso" novalidate>
+<label for="correo">Tu correo</label>
+<input type="email" id="correo" name="correo" required autocomplete="email" placeholder="tu@empresa.es">
+<button class="boton" type="submit">Pedir enlace de acceso</button>
+<p class="estado" id="estado" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p class="nota">¿Todavía no estás en la lista? <a href="index.html#lista">Apúntate a la lista de espera</a>.</p>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('form-acceso'),e=document.getElementById('estado');
+  var correoContacto="natamining.taga@gmail.com";
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var c=f.correo.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){e.textContent='Revisa el correo: no parece válido.';return;}
+    if(!correoContacto){e.textContent='Ahora mismo no se puede pedir: vuelve a intentarlo más tarde.';return;}
+    location.href='mailto:'+correoContacto+'?subject='+encodeURIComponent('Acceso de clientes de Recupia')+'&body='+encodeURIComponent('Quiero acceso al panel de Recupia.\nCorreo de mi cuenta: '+c+'\n');
+    e.textContent='Se ha abierto tu correo con la solicitud escrita: solo tienes que enviarlo.';
+  });
+})();
+</script>
+</main>
+<footer class="pie"><div class="envoltura">
+<div><strong>Recupia</strong><br>Recupera lo que es tuyo<br>En construcción: todavía no está disponible.</div>
+<nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
+</div></footer>
+</body>
+</html>
