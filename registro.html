@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crear cuenta · Recupia</title>
+<meta name="description" content="Alta de clientes de Recupia: prepara tu cuenta eligiendo el plan (Starter o Growth) con tu correo. Sin contraseñas: al abrir, entrarás con un enlace de un solo uso.">
+<meta property="og:title" content="Crear cuenta · Recupia">
+<meta property="og:description" content="Prepara tu alta en Recupia: elige plan y deja tu correo. Sin contraseñas: el acceso será con enlace de un solo uso.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0066CC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230066CC'%2F%3E%3Ctext%20x%3D'32'%20y%3D'44'%20font-family%3D'system-ui'%20font-weight%3D'900'%20font-size%3D'34'%20text-anchor%3D'middle'%20fill%3D'%23F5F9FF'%3ER%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="envoltura">
+<a class="marca" href="index.html">Recupia</a>
+<nav class="menu" aria-label="Principal"><a href="index.html#como">Cómo funcionará</a><a href="index.html#prueba">Prueba gratis</a><a href="index.html#lista">Lista de espera</a><a href="index.html#planes">Planes</a><a href="registro.html" aria-current="page">Crear cuenta</a><a href="acceso.html">Acceso</a><a href="index.html#preguntas">Preguntas</a></nav>
+</div></header>
+<main id="contenido">
+<div class="envoltura texto">
+<span class="etiqueta">Alta de clientes</span>
+<h1>Crea tu cuenta</h1>
+<p class="entradilla">Recupia está en construcción, pero tu alta puede prepararse ya. Dejas tu correo y eliges plan; cuando el servicio abra, creamos tu cuenta y entrarás con un enlace de un solo uso, sin contraseña.</p>
+<div class="rejilla r2">
+<div class="tarjeta">
+<h2>Cómo se crea tu cuenta</h2>
+<p>Preparas la solicitud desde esta página: el botón abre tu correo con todo escrito. Cuando Recupia abra, usamos ese mismo correo para crear tu cuenta con el plan que hayas elegido.</p>
+<p>El acceso será con un enlace de un solo uso que llega a tu correo: sin contraseña que recordar ni iniciar sesión con clave.</p>
+</div>
+<div class="tarjeta">
+<h2>Qué necesitas ahora</h2>
+<p>Solo tu correo y el plan que prefieras: Starter (69 € al mes + IVA) o Growth (139 € al mes + IVA). No pedimos datos de pago en el alta.</p>
+<p>Al abrir tendrás 14 días de prueba gratis y sin tarjeta, como contamos en <a href="index.html#prueba">Prueba gratis</a>. No se cobra nada hasta que el servicio exista.</p>
+</div>
+</div>
+<section class="lista tarjeta" id="alta" aria-labelledby="t-alta">
+<div><h2 id="t-alta">Prepara tu alta</h2>
+<p>Mientras Recupia está en construcción, el botón abre tu correo con la solicitud escrita. Cuando el servicio abra, usaremos ese mismo correo para crear tu cuenta.</p></div>
+<form id="form-alta" novalidate>
+<label for="nombre">Tu nombre o empresa (si quieres)</label>
+<input type="text" id="nombre" name="nombre" autocomplete="organization" maxlength="120">
+<label for="correo">Tu correo</label>
+<input type="email" id="correo" name="correo" required autocomplete="email" placeholder="tu@empresa.es">
+<fieldset>
+<legend>Elige tu plan</legend>
+<label class="casilla"><input type="radio" name="plan" value="Starter · 69 € al mes + IVA" required> <span><strong>Starter · 69 € al mes + IVA</strong><br>Para pymes con facturación mensual &lt; 5 000 €.</span></label>
+<label class="casilla"><input type="radio" name="plan" value="Growth · 139 € al mes + IVA" required> <span><strong>Growth · 139 € al mes + IVA</strong><br>Para pymes con facturación mensual ≥ 5 000 €.</span></label>
+</fieldset>
+<label class="casilla"><input type="checkbox" id="acepta" name="acepta" required> <span>Acepto que Recupia use mi correo para crear la cuenta y gestionar el servicio, como explica la <a href="privacidad.html">política de privacidad</a>, y he leído el <a href="aviso-legal.html">aviso legal</a>.</span></label>
+<button class="boton" type="submit">Preparar mi alta</button>
+<p class="estado" id="estado" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p class="nota">¿Ya tienes cuenta? <a href="acceso.html">Entra en tu panel</a>. ¿Todavía no estás en la lista? <a href="index.html#lista">Apúntate a la lista de espera</a>.</p>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('form-alta'),e=document.getElementById('estado');
+  var correoContacto="natamining.taga@gmail.com";
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var c=f.correo.value.trim(),n=f.nombre.value.trim();
+    var plan=f.querySelector('input[name=plan]:checked');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){e.textContent='Revisa el correo: no parece válido.';f.correo.focus();return;}
+    if(!plan){e.textContent='Elige el plan que quieres al abrir.';f.querySelector('input[name=plan]').focus();return;}
+    if(!f.acepta.checked){e.textContent='Marca la casilla de condiciones para poder preparar el alta.';f.acepta.focus();return;}
+    if(!correoContacto){e.textContent='Ahora mismo no se puede preparar el alta: vuelve a intentarlo más tarde.';return;}
+    location.href='mailto:'+correoContacto+'?subject='+encodeURIComponent('Alta de cliente de Recupia')+'&body='+encodeURIComponent('Quiero crear una cuenta en Recupia.\nCorreo: '+c+(n?'\nNombre o empresa: '+n:'')+'\nPlan elegido: '+plan.value+'\nAcepto la política de privacidad y el aviso legal.\n');
+    e.textContent='Se ha abierto tu correo con la solicitud escrita: solo tienes que enviarlo.';
+  });
+})();
+</script>
+</main>
+<footer class="pie"><div class="envoltura">
+<div><strong>Recupia</strong><br>Recupera lo que es tuyo<br>En construcción: todavía no está disponible.</div>
+<nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
+</div></footer>
+</body>
+</html>
